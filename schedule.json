@@ -2,7 +2,7 @@
   {
     "date": "2026-12-07",
     "video": "videos/test.mp4",
-    "caption": "DRY TEST ONLY, never post",
+    "caption": "captions/test.txt",
     "approved": true
   }
 ]
