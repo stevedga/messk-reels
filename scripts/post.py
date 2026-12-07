@@ -12,6 +12,7 @@ IG_USERNAME = "messk.ai.support"
 BASE = "https://backend.composio.dev/api/v3/tools/execute/"
 KEY = os.environ.get("COMPOSIO_API_KEY", "")
 ACC = os.environ.get("COMPOSIO_ACCOUNT_ID", "")
+UID = os.environ.get("COMPOSIO_USER_ID", "")
 REPO = os.environ["REPO"]
 dry_input = os.environ.get("DRY_INPUT", "")
 dry = (os.environ.get("LIVE", "").lower() != "true") or dry_input.lower() == "true"
@@ -20,6 +21,8 @@ def call(slug, args):
     body = {"arguments": args}
     if ACC:
         body["connected_account_id"] = ACC
+    if UID:
+        body["user_id"] = UID
     req = urllib.request.Request(BASE + slug, data=json.dumps(body).encode(),
         headers={"x-api-key": KEY, "Content-Type": "application/json"}, method="POST")
     try:

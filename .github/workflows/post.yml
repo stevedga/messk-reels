@@ -21,6 +21,7 @@ jobs:
         env:
           COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
           COMPOSIO_ACCOUNT_ID: ${{ vars.COMPOSIO_ACCOUNT_ID }}
+          COMPOSIO_USER_ID: ${{ vars.COMPOSIO_USER_ID }}
           LIVE: ${{ vars.LIVE }}
           DRY_INPUT: ${{ github.event.inputs.dry_run }}
           REPO: ${{ github.repository }}
