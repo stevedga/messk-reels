@@ -4,10 +4,22 @@
   "account": "messk.ai.support",
   "type": "REELS",
   "media": [
+   "media/AGS/AGS-20261208-001-music.mp4"
+  ],
+  "caption": "captions/AGS-20261208-001-music.txt",
+  "approved": true,
+  "live": true,
+  "ags_id": "AGS-20261208-001-music"
+ },
+ {
+  "date": "2026-12-08",
+  "account": "messk.ai.support",
+  "type": "REELS",
+  "media": [
    "media/AGS/AGS-20261208-001.mp4"
   ],
   "caption": "captions/AGS-20261208-001.txt",
-  "approved": true,
+  "approved": false,
   "ags_id": "AGS-20261208-001",
   "live": true,
   "note": "retry 3"
