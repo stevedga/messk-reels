@@ -1,0 +1,4 @@
+today (Nicosia) 2026-12-08
+entry AGS-20261208-001 dry_run = False
+account check: {"data": {"account_type": "MEDIA_CREATOR", "biography": "\ud83e\udd16 Your AI-powered front desk\n\ud83d\udcac WhatsApp \u2022 Instagram \u2022 Website \u2022 Calls\n\u26a1 Instant replies. More captu
+container: {"successful": false, "error": "HTTP 404: {\"error\":{\"message\":\"Tool INSTAGRAM_POST_IG_USER_MEDIA not found\",\"code\":2401,\"slug\":\"Tool_ToolNotFound\",\"status\":404,\"request_id\":\"4dc40021-9e77-4520-a8ab-6bb58ed1e6bf\",\"suggested_fix\":\"Check your input.\"}}"}
