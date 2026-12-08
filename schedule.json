@@ -9,7 +9,8 @@
   "caption": "captions/AGS-20261208-001.txt",
   "approved": true,
   "ags_id": "AGS-20261208-001",
-  "live": true
+  "live": true,
+  "note": "retry with logging"
  },
  {
   "date": "2026-12-09",
