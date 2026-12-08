@@ -38,8 +38,9 @@
    "media/AGS/AGS-20261208-002-07.jpg"
   ],
   "caption": "captions/AGS-20261208-002.txt",
-  "approved": true,
+  "approved": false,
   "ags_id": "AGS-20261208-002",
-  "live": true
+  "live": true,
+  "note": "PAUSED 8 Dec: 4 slides use Mixkit personal-use-only clips; rebuild with commercial-licence footage"
  }
 ]
