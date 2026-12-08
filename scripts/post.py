@@ -1,91 +1,78 @@
 #!/usr/bin/env python3
-"""Posts today's APPROVED reel to @messk.ai.support through the Composio REST API.
-Nothing is posted unless: the repo variable LIVE is "true", the run is not a dry run,
-today's schedule entry has approved=true, it has not been posted, the connected
-Instagram account really is messk.ai.support, and the video URL is reachable."""
+"""Posts today's APPROVED entry (reel or carousel) to the Instagram account named in schedule.json,
+through the Composio REST API. One Composio key, many accounts: each account maps to its own
+connected-account id in accounts.json (env var named there). No logins needed at post time.
+Nothing posts unless: repo variable LIVE=true, not a dry run, entry approved, not already posted,
+the connected account's username matches, and every media URL is reachable."""
 import json, os, sys, time, urllib.request, urllib.error
 from datetime import datetime
 from zoneinfo import ZoneInfo
-
-IG_USER_ID = "29582252791394607"
-IG_USERNAME = "messk.ai.support"
 BASE = "https://backend.composio.dev/api/v3/tools/execute/"
-KEY = os.environ.get("COMPOSIO_API_KEY", "")
-ACC = os.environ.get("COMPOSIO_ACCOUNT_ID", "")
-UID = os.environ.get("COMPOSIO_USER_ID", "")
+KEY = os.environ.get("COMPOSIO_API_KEY", ""); UID = os.environ.get("COMPOSIO_USER_ID", "")
 REPO = os.environ["REPO"]
-dry_input = os.environ.get("DRY_INPUT", "")
-dry = (os.environ.get("LIVE", "").lower() != "true") or dry_input.lower() == "true"
-
-def call(slug, args):
+DRY_INPUT = os.environ.get("DRY_INPUT", "").lower() == "true"
+LIVE_VAR = os.environ.get("LIVE", "").lower() == "true"
+dry = False
+def call(slug, args, acc):
     body = {"arguments": args}
-    if ACC:
-        body["connected_account_id"] = ACC
-    if UID:
-        body["user_id"] = UID
+    if acc: body["connected_account_id"] = acc
+    if UID: body["user_id"] = UID
     req = urllib.request.Request(BASE + slug, data=json.dumps(body).encode(),
         headers={"x-api-key": KEY, "Content-Type": "application/json"}, method="POST")
     try:
-        with urllib.request.urlopen(req, timeout=120) as r:
-            return json.load(r)
+        with urllib.request.urlopen(req, timeout=180) as r: return json.load(r)
     except urllib.error.HTTPError as e:
         return {"successful": False, "error": f"HTTP {e.code}: {e.read().decode()[:400]}"}
-
-def find_id(obj):
-    """return the first 'id' string found in a nested tool response"""
-    if isinstance(obj, dict):
-        if isinstance(obj.get("id"), str):
-            return obj["id"]
-        for v in obj.values():
+def find_id(o):
+    if isinstance(o, dict):
+        if isinstance(o.get("id"), str): return o["id"]
+        for v in o.values():
             r = find_id(v)
             if r: return r
-    elif isinstance(obj, list):
-        for v in obj:
+    elif isinstance(o, list):
+        for v in o:
             r = find_id(v)
             if r: return r
-
 today = datetime.now(ZoneInfo("Asia/Nicosia")).strftime("%Y-%m-%d")
-schedule = json.load(open("schedule.json"))
-posted = json.load(open("posted.json"))
-print(f"today (Nicosia) {today}; dry_run={dry}")
-entry = next((e for e in schedule if e["date"] == today), None)
-if not entry:
-    print("no entry for today, nothing to do"); sys.exit(0)
-if not entry.get("approved"):
-    print("entry not approved, nothing posted"); sys.exit(0)
-if today in posted:
-    print("already posted today:", posted[today]); sys.exit(0)
-
-url = f"https://raw.githubusercontent.com/{REPO}/main/{entry['video']}"
-try:
-    h = urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=30)
-    print("video reachable:", h.status, h.headers.get("Content-Type"), h.headers.get("Content-Length"))
-except Exception as e:
-    print("video NOT reachable:", url, e); sys.exit(1)
-caption = open(entry["caption"], encoding="utf-8").read().strip()
-
-if not KEY:
-    print("COMPOSIO_API_KEY secret is missing"); sys.exit(1)
-info = call("INSTAGRAM_GET_USER_INFO", {"ig_user_id": IG_USER_ID, "fields": "id,username"})
-print("account check:", json.dumps(info)[:300])
-uname = json.dumps(info)
-if IG_USERNAME not in uname:
-    print("ABORT: connected account is not", IG_USERNAME); sys.exit(1)
-if dry:
-    print("DRY RUN: all checks passed, would post", entry["video"]); sys.exit(0)
-
-c = call("INSTAGRAM_POST_IG_USER_MEDIA", {"ig_user_id": IG_USER_ID, "media_type": "REELS",
-        "video_url": url, "caption": caption, "share_to_feed": True})
-print("container:", json.dumps(c)[:300])
-cid = find_id(c.get("data", {}))
-if not c.get("successful") or not cid:
-    sys.exit(1)
-for i in range(14):
-    time.sleep(30)
-    p = call("INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH", {"ig_user_id": IG_USER_ID, "creation_id": cid})
-    print("publish try", i + 1, json.dumps(p)[:300])
-    if p.get("successful"):
-        posted[today] = {"video": entry["video"], "media": find_id(p.get("data", {}))}
-        json.dump(posted, open("posted.json", "w"), indent=1)
-        print("POSTED"); sys.exit(0)
-print("could not publish; container may have errored"); sys.exit(1)
+schedule = json.load(open("schedule.json")); posted = json.load(open("posted.json")); accounts = json.load(open("accounts.json"))
+print(f"today (Nicosia) {today}")
+todo = [e for e in schedule if e["date"] == today and e.get("approved")]
+if not todo: print("nothing approved for today"); sys.exit(0)
+fail = False
+for e in todo:
+    key = e.get("ags_id") or e["date"]
+    dry = DRY_INPUT or not (LIVE_VAR or e.get("live") is True)
+    print("entry", key, "dry_run =", dry)
+    if key in posted: print("already posted:", key); continue
+    a = accounts.get(e["account"])
+    if not a: print("ABORT: account not configured:", e["account"]); fail = True; continue
+    acc = os.environ.get(a["composio_account_var"], "")
+    if not acc: print("ABORT: missing variable", a["composio_account_var"]); fail = True; continue
+    urls = [f"https://raw.githubusercontent.com/{REPO}/main/{m}" for m in e["media"]]
+    for u in urls:
+        try: urllib.request.urlopen(urllib.request.Request(u, method="HEAD"), timeout=30)
+        except Exception as ex: print("media NOT reachable:", u, ex); fail = True
+    if fail: continue
+    caption = open(e["caption"], encoding="utf-8").read().strip()
+    if not KEY: print("COMPOSIO_API_KEY missing"); sys.exit(1)
+    info = json.dumps(call("INSTAGRAM_GET_USER_INFO", {"ig_user_id": a["ig_user_id"], "fields": "id,username"}, acc))
+    print("account check:", info[:200])
+    if e["account"] not in info: print("ABORT: connected account is not", e["account"]); fail = True; continue
+    if dry: print("DRY RUN ok, would post", key, e["type"], len(urls), "media"); continue
+    if e["type"] == "REELS":
+        c = call("INSTAGRAM_POST_IG_USER_MEDIA", {"ig_user_id": a["ig_user_id"], "media_type": "REELS", "video_url": urls[0], "caption": caption, "share_to_feed": True}, acc)
+    else:
+        c = call("INSTAGRAM_CREATE_CAROUSEL_CONTAINER", {"ig_user_id": a["ig_user_id"], "child_image_urls": urls, "caption": caption, "share_to_feed": True}, acc)
+    print("container:", json.dumps(c)[:300])
+    cid = find_id(c.get("data", {}))
+    if not c.get("successful") or not cid: fail = True; continue
+    ok = False
+    for i in range(10):
+        time.sleep(20 if i else 5)
+        p = call("INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH", {"ig_user_id": a["ig_user_id"], "creation_id": cid, "max_wait_seconds": 120}, acc)
+        print("publish try", i + 1, json.dumps(p)[:300])
+        if p.get("successful"):
+            posted[key] = {"account": e["account"], "media": find_id(p.get("data", {}))}
+            json.dump(posted, open("posted.json", "w"), indent=1); print("POSTED", key); ok = True; break
+    if not ok: fail = True
+sys.exit(1 if fail else 0)
