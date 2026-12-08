@@ -23,6 +23,20 @@ def call(slug, args, acc):
         with urllib.request.urlopen(req, timeout=180) as r: return json.load(r)
     except urllib.error.HTTPError as e:
         return {"successful": False, "error": f"HTTP {e.code}: {e.read().decode()[:400]}"}
+def list_slugs():
+    try:
+        req = urllib.request.Request("https://backend.composio.dev/api/v3/tools?toolkit_slug=instagram&limit=100", headers={"x-api-key": KEY})
+        d = json.load(urllib.request.urlopen(req, timeout=60))
+        return [t.get("slug") for t in d.get("items", [])]
+    except Exception as ex:
+        return ["list failed: %s" % ex]
+def call_any(slugs, args, acc):
+    r = None
+    for s in slugs:
+        r = call(s, args, acc)
+        if "not found" not in json.dumps(r).lower(): return r
+        print("slug not found:", s)
+    return r
 def find_id(o):
     if isinstance(o, dict):
         if isinstance(o.get("id"), str): return o["id"]
@@ -60,7 +74,8 @@ for e in todo:
     if e["account"] not in info: print("ABORT: connected account is not", e["account"]); fail = True; continue
     if dry: print("DRY RUN ok, would post", key, e["type"], len(urls), "media"); continue
     if e["type"] == "REELS":
-        c = call("INSTAGRAM_POST_IG_USER_MEDIA", {"ig_user_id": a["ig_user_id"], "media_type": "REELS", "video_url": urls[0], "caption": caption, "share_to_feed": True}, acc)
+        print("instagram slugs:", [s for s in list_slugs() if s])
+        c = call_any(["INSTAGRAM_POST_IG_USER_MEDIA", "INSTAGRAM_CREATE_MEDIA_CONTAINER"], {"ig_user_id": a["ig_user_id"], "media_type": "REELS", "video_url": urls[0], "caption": caption, "share_to_feed": True}, acc)
     else:
         c = call("INSTAGRAM_CREATE_CAROUSEL_CONTAINER", {"ig_user_id": a["ig_user_id"], "child_image_urls": urls, "caption": caption, "share_to_feed": True}, acc)
     print("container:", json.dumps(c)[:300])
@@ -69,7 +84,7 @@ for e in todo:
     ok = False
     for i in range(10):
         time.sleep(20 if i else 5)
-        p = call("INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH", {"ig_user_id": a["ig_user_id"], "creation_id": cid, "max_wait_seconds": 120}, acc)
+        p = call_any(["INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH", "INSTAGRAM_CREATE_POST"], {"ig_user_id": a["ig_user_id"], "creation_id": cid, "max_wait_seconds": 120}, acc)
         print("publish try", i + 1, json.dumps(p)[:300])
         if p.get("successful"):
             posted[key] = {"account": e["account"], "media": find_id(p.get("data", {}))}
