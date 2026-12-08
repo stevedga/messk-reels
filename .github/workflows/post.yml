@@ -1,5 +1,7 @@
 name: post-reel
 on:
+  push:
+    paths: ["schedule.json"]
   schedule:
     - cron: "0 16 * * *"   # 16:00 UTC = 18:00 Cyprus in winter (EET). From the last Sunday of March Cyprus is UTC+3: change to "0 15 * * *"
   workflow_dispatch:
