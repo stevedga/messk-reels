@@ -48,7 +48,7 @@ for e in todo:
     if not a: print("ABORT: account not configured:", e["account"]); fail = True; continue
     acc = os.environ.get(a["composio_account_var"], "")
     if not acc: print("ABORT: missing variable", a["composio_account_var"]); fail = True; continue
-    urls = [f"https://raw.githubusercontent.com/{REPO}/main/{m}" for m in e["media"]]
+    urls = [f"https://cdn.jsdelivr.net/gh/{REPO}@main/{m}" for m in e["media"]]
     for u in urls:
         try: urllib.request.urlopen(urllib.request.Request(u, method="HEAD"), timeout=30)
         except Exception as ex: print("media NOT reachable:", u, ex); fail = True
