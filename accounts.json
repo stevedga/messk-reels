@@ -2,5 +2,9 @@
  "messk.ai.support": {
   "ig_user_id": "29582252791394607",
   "composio_account_var": "COMPOSIO_ACCOUNT_ID"
+ },
+ "puppy.firstweek": {
+  "ig_user_id": "29633308836280702",
+  "composio_account_var": "ACC_PUPPY"
  }
 }
