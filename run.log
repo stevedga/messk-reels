@@ -1,4 +1,14 @@
 today (Nicosia) 2026-12-09
 entry AGS-20261208-002 dry_run = False
 account check: {"data": {"account_type": "MEDIA_CREATOR", "biography": "AI systems that help businesses grow.\nAI Agents \u2022 Automation \u2022 CRM \u2022 Sales\nAttract leads. Convert customers.\n\u2193 Request y
-container: {"data": {"message": "Invalid request data provided\n- Following fields are missing: {'children'}", "status_code": 400}, "successful": false, "error": "Invalid request data provided\n- Following fields are missing: {'children'}", "log_id": "log_dR-Uu-8gMWK7"}
+child: {"data": {"id": "18079264298758014"}, "successful": true, "error": null, "log_id": "log_WTlbaDkmMXNA"}
+child: {"data": {"id": "18079264316758014"}, "successful": true, "error": null, "log_id": "log_QgkxS5mNqo3a"}
+child: {"data": {"id": "18079264334758014"}, "successful": true, "error": null, "log_id": "log_trz4STc3Kd1N"}
+child: {"data": {"id": "18079264355758014"}, "successful": true, "error": null, "log_id": "log_ee8229IkEXLR"}
+child: {"data": {"id": "18079264376758014"}, "successful": true, "error": null, "log_id": "log_POQl2bAFicg_"}
+child: {"data": {"id": "18079264403758014"}, "successful": true, "error": null, "log_id": "log_g9HQvPKybqES"}
+child: {"data": {"id": "18079264421758014"}, "successful": true, "error": null, "log_id": "log_s-ByCCKieUtk"}
+container: {"data": {"id": "18079264451758014"}, "successful": true, "error": null, "log_id": "log_tGM4iE_8cxvK"}
+slug not found: INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH
+publish try 1 {"data": {"id": "18137193547690969"}, "successful": true, "error": null, "log_id": "log_Apg2qBbYk9By"}
+POSTED AGS-20261208-002
