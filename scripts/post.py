@@ -77,7 +77,16 @@ for e in todo:
         print("instagram slugs:", [s for s in list_slugs() if s])
         c = call_any(["INSTAGRAM_POST_IG_USER_MEDIA", "INSTAGRAM_CREATE_MEDIA_CONTAINER"], {"ig_user_id": a["ig_user_id"], "media_type": "REELS", "video_url": urls[0], "caption": caption, "share_to_feed": True}, acc)
     else:
-        c = call("INSTAGRAM_CREATE_CAROUSEL_CONTAINER", {"ig_user_id": a["ig_user_id"], "child_image_urls": urls, "caption": caption, "share_to_feed": True}, acc)
+        kids = []
+        for u in urls:
+            k = call("INSTAGRAM_CREATE_MEDIA_CONTAINER", {"ig_user_id": a["ig_user_id"], "image_url": u, "is_carousel_item": True}, acc)
+            print("child:", json.dumps(k)[:250])
+            kid = find_id(k.get("data", {}))
+            if not k.get("successful") or not kid: kids = None; break
+            kids.append(kid)
+        if not kids: fail = True; continue
+        time.sleep(10)
+        c = call("INSTAGRAM_CREATE_CAROUSEL_CONTAINER", {"ig_user_id": a["ig_user_id"], "children": kids, "caption": caption, "share_to_feed": True}, acc)
     print("container:", json.dumps(c)[:300])
     cid = find_id(c.get("data", {}))
     if not c.get("successful") or not cid: fail = True; continue
