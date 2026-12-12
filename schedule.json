@@ -41,5 +41,17 @@
     "approved": true,
     "ags_id": "AGS-20261208-002",
     "live": true
+  },
+  {
+    "date": "2026-12-12",
+    "account": "messk.ai.support",
+    "type": "REELS",
+    "media": [
+      "media/AGS/AGS-20261211-003.mp4"
+    ],
+    "caption": "captions/AGS-20261211-003.txt",
+    "approved": true,
+    "ags_id": "AGS-20261211-003",
+    "live": true
   }
 ]
