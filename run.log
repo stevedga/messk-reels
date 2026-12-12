@@ -2,14 +2,14 @@ today (Nicosia) 2026-12-12
 entry AGS-20261211-003 dry_run = False
 already posted: AGS-20261211-003
 entry AGS-20261211-003b dry_run = False
+already posted: AGS-20261211-003b
+entry AGS-20261212-008 dry_run = False
 account check: {"data": {"account_type": "MEDIA_CREATOR", "biography": "AI systems that help businesses grow.\nAI Agents \u2022 Automation \u2022 CRM \u2022 Sales\nAttract leads. Convert customers.\n\u2193 Request y
 instagram slugs: ['INSTAGRAM_CREATE_CAROUSEL_CONTAINER', 'INSTAGRAM_CREATE_MEDIA_CONTAINER', 'INSTAGRAM_CREATE_POST', 'INSTAGRAM_GET_CONVERSATION', 'INSTAGRAM_GET_POST_COMMENTS', 'INSTAGRAM_GET_POST_INSIGHTS', 'INSTAGRAM_GET_POST_STATUS', 'INSTAGRAM_GET_USER_INFO', 'INSTAGRAM_GET_USER_INSIGHTS', 'INSTAGRAM_GET_USER_MEDIA', 'INSTAGRAM_LIST_ALL_CONVERSATIONS', 'INSTAGRAM_LIST_ALL_MESSAGES', 'INSTAGRAM_MARK_SEEN', 'INSTAGRAM_REPLY_TO_COMMENT', 'INSTAGRAM_SEND_IMAGE', 'INSTAGRAM_SEND_TEXT_MESSAGE']
 slug not found: INSTAGRAM_POST_IG_USER_MEDIA
-container: {"data": {"id": "18079654073758014"}, "successful": true, "error": null, "log_id": "log_ncV1WPsjPJx5"}
+container: {"data": {"id": "18079661579758014"}, "successful": true, "error": null, "log_id": "log_y4K5O6DP9zNY"}
 slug not found: INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH
 publish try 1 {"data": {"message": "Failed to create post (status 400). Response: {\"error\":{\"message\":\"Media ID is not available\",\"type\":\"OAuthException\",\"code\":9007,\"error_subcode\":2207027,\"is_transient\":false,\"error_user_title\":\"Cannot Publish\",\"error_user_msg\":\"The media is not ready for
 slug not found: INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH
-publish try 2 {"data": {"message": "Failed to create post (status 400). Response: {\"error\":{\"message\":\"Media ID is not available\",\"type\":\"OAuthException\",\"code\":9007,\"error_subcode\":2207027,\"is_transient\":false,\"error_user_title\":\"Cannot Publish\",\"error_user_msg\":\"The media is not ready for
-slug not found: INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH
-publish try 3 {"data": {"id": "18353771503283562"}, "successful": true, "error": null, "log_id": "log_QhkO2GLxFvLM"}
-POSTED AGS-20261211-003b
+publish try 2 {"data": {"id": "17898308817434610"}, "successful": true, "error": null, "log_id": "log_XQyfx9pcLl-1"}
+POSTED AGS-20261212-008
