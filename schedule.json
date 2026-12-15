@@ -1,105 +1,105 @@
 [
-  {
-    "date": "2026-12-08",
-    "account": "messk.ai.support",
-    "type": "REELS",
-    "media": [
-      "media/AGS/AGS-20261208-001-music.mp4"
-    ],
-    "caption": "captions/AGS-20261208-001-music.txt",
-    "approved": true,
-    "live": true,
-    "ags_id": "AGS-20261208-001-music"
-  },
-  {
-    "date": "2026-12-08",
-    "account": "messk.ai.support",
-    "type": "REELS",
-    "media": [
-      "media/AGS/AGS-20261208-001.mp4"
-    ],
-    "caption": "captions/AGS-20261208-001.txt",
-    "approved": false,
-    "ags_id": "AGS-20261208-001",
-    "live": true,
-    "note": "retry 3"
-  },
-  {
-    "date": "2026-12-09",
-    "account": "messk.ai.support",
-    "type": "CAROUSEL",
-    "media": [
-      "media/AGS/AGS-20261208-002-01.jpg",
-      "media/AGS/AGS-20261208-002-02.jpg",
-      "media/AGS/AGS-20261208-002-03.jpg",
-      "media/AGS/AGS-20261208-002-04.jpg",
-      "media/AGS/AGS-20261208-002-05.jpg",
-      "media/AGS/AGS-20261208-002-06.jpg",
-      "media/AGS/AGS-20261208-002-07.jpg"
-    ],
-    "caption": "captions/AGS-20261208-002.txt",
-    "approved": true,
-    "ags_id": "AGS-20261208-002",
-    "live": true
-  },
-  {
-    "date": "2026-12-12",
-    "account": "messk.ai.support",
-    "type": "REELS",
-    "media": [
-      "media/AGS/AGS-20261211-003.mp4"
-    ],
-    "caption": "captions/AGS-20261211-003.txt",
-    "approved": true,
-    "ags_id": "AGS-20261211-003",
-    "live": true
-  },
-  {
-    "date": "2026-12-12",
-    "account": "messk.ai.support",
-    "type": "REELS",
-    "media": [
-      "media/AGS/AGS-20261211-003b.mp4"
-    ],
-    "caption": "captions/AGS-20261211-003b.txt",
-    "approved": true,
-    "ags_id": "AGS-20261211-003b",
-    "live": true
-  },
-  {
-    "date": "2026-12-12",
-    "account": "messk.ai.support",
-    "type": "REELS",
-    "media": [
-      "media/AGS/AGS-20261212-008.mp4"
-    ],
-    "caption": "captions/AGS-20261212-008.txt",
-    "approved": true,
-    "ags_id": "AGS-20261212-008",
-    "live": true
-  },
-  {
-    "date": "2026-12-13",
-    "account": "messk.ai.support",
-    "type": "REELS",
-    "media": [
-      "media/AGS/AGS-20261213-009.mp4"
-    ],
-    "caption": "captions/AGS-20261213-009.txt",
-    "approved": true,
-    "ags_id": "AGS-20261213-009",
-    "live": true
-  },
-  {
-    "date": "2026-12-15",
-    "account": "messk.ai.support",
-    "type": "REELS",
-    "media": [
-      "media/AGS/AGS-20261215-010.mp4"
-    ],
-    "caption": "captions/AGS-20261215-010.txt",
-    "approved": true,
-    "ags_id": "AGS-20261215-010",
-    "live": true
-  }
+ {
+  "date": "2026-12-08",
+  "account": "messk.ai.support",
+  "type": "REELS",
+  "media": [
+   "media/AGS/AGS-20261208-001-music.mp4"
+  ],
+  "caption": "captions/AGS-20261208-001-music.txt",
+  "approved": true,
+  "live": true,
+  "ags_id": "AGS-20261208-001-music"
+ },
+ {
+  "date": "2026-12-08",
+  "account": "messk.ai.support",
+  "type": "REELS",
+  "media": [
+   "media/AGS/AGS-20261208-001.mp4"
+  ],
+  "caption": "captions/AGS-20261208-001.txt",
+  "approved": false,
+  "ags_id": "AGS-20261208-001",
+  "live": true,
+  "note": "retry 3"
+ },
+ {
+  "date": "2026-12-09",
+  "account": "messk.ai.support",
+  "type": "CAROUSEL",
+  "media": [
+   "media/AGS/AGS-20261208-002-01.jpg",
+   "media/AGS/AGS-20261208-002-02.jpg",
+   "media/AGS/AGS-20261208-002-03.jpg",
+   "media/AGS/AGS-20261208-002-04.jpg",
+   "media/AGS/AGS-20261208-002-05.jpg",
+   "media/AGS/AGS-20261208-002-06.jpg",
+   "media/AGS/AGS-20261208-002-07.jpg"
+  ],
+  "caption": "captions/AGS-20261208-002.txt",
+  "approved": true,
+  "ags_id": "AGS-20261208-002",
+  "live": true
+ },
+ {
+  "date": "2026-12-12",
+  "account": "messk.ai.support",
+  "type": "REELS",
+  "media": [
+   "media/AGS/AGS-20261211-003.mp4"
+  ],
+  "caption": "captions/AGS-20261211-003.txt",
+  "approved": true,
+  "ags_id": "AGS-20261211-003",
+  "live": true
+ },
+ {
+  "date": "2026-12-12",
+  "account": "messk.ai.support",
+  "type": "REELS",
+  "media": [
+   "media/AGS/AGS-20261211-003b.mp4"
+  ],
+  "caption": "captions/AGS-20261211-003b.txt",
+  "approved": true,
+  "ags_id": "AGS-20261211-003b",
+  "live": true
+ },
+ {
+  "date": "2026-12-12",
+  "account": "messk.ai.support",
+  "type": "REELS",
+  "media": [
+   "media/AGS/AGS-20261212-008.mp4"
+  ],
+  "caption": "captions/AGS-20261212-008.txt",
+  "approved": true,
+  "ags_id": "AGS-20261212-008",
+  "live": true
+ },
+ {
+  "date": "2026-12-13",
+  "account": "messk.ai.support",
+  "type": "REELS",
+  "media": [
+   "media/AGS/AGS-20261213-009.mp4"
+  ],
+  "caption": "captions/AGS-20261213-009.txt",
+  "approved": true,
+  "ags_id": "AGS-20261213-009",
+  "live": true
+ },
+ {
+  "date": "2026-12-15",
+  "account": "messk.ai.support",
+  "type": "REELS",
+  "media": [
+   "media/AGS/AGS-20261215-010.mp4"
+  ],
+  "caption": "captions/AGS-20261215-010.txt",
+  "approved": true,
+  "ags_id": "AGS-20261215-010",
+  "live": true
+ }
 ]
