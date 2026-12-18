@@ -75,7 +75,11 @@ for e in todo:
     if dry: print("DRY RUN ok, would post", key, e["type"], len(urls), "media"); continue
     if e["type"] == "REELS":
         print("instagram slugs:", [s for s in list_slugs() if s])
-        c = call_any(["INSTAGRAM_POST_IG_USER_MEDIA", "INSTAGRAM_CREATE_MEDIA_CONTAINER"], {"ig_user_id": a["ig_user_id"], "media_type": "REELS", "video_url": urls[0], "caption": caption, "share_to_feed": True}, acc)
+        base = {"ig_user_id": a["ig_user_id"], "media_type": "REELS", "video_url": urls[0], "caption": caption, "share_to_feed": True}
+        c = call_any(["INSTAGRAM_POST_IG_USER_MEDIA", "INSTAGRAM_CREATE_MEDIA_CONTAINER"], dict(base, thumb_offset=int(e.get("thumb_offset", 1500))), acc)
+        if not (isinstance(c, dict) and c.get("successful")):
+            print("thumb_offset rejected, retrying without:", json.dumps(c)[:200])
+            c = call_any(["INSTAGRAM_POST_IG_USER_MEDIA", "INSTAGRAM_CREATE_MEDIA_CONTAINER"], base, acc)
     else:
         kids = []
         for u in urls:

@@ -125,5 +125,18 @@
     "approved": true,
     "ags_id": "AGS-20261216-012",
     "live": true
+  },
+  {
+    "date": "2026-12-18",
+    "account": "messk.ai.support",
+    "type": "REELS",
+    "media": [
+      "media/AGS/AGS-20261218-013.mp4"
+    ],
+    "caption": "captions/AGS-20261218-013.txt",
+    "approved": true,
+    "ags_id": "AGS-20261218-013",
+    "live": true,
+    "thumb_offset": 1500
   }
 ]
