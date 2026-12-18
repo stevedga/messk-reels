@@ -137,6 +137,7 @@
     "approved": true,
     "ags_id": "AGS-20261218-013",
     "live": true,
-    "thumb_offset": 1500
+    "thumb_offset": 1500,
+    "retry": 1
   }
 ]
