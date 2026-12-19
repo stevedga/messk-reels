@@ -424,5 +424,17 @@
   "approved": true,
   "live": false,
   "ags_id": "PUPPY-TEST-20261219"
+ },
+ {
+  "date": "2026-12-19",
+  "account": "puppy.firstweek",
+  "type": "REELS",
+  "media": [
+   "media/puppy.firstweek/puppy-n40.mp4"
+  ],
+  "caption": "captions/puppy-n40.txt",
+  "approved": true,
+  "live": false,
+  "ags_id": "PUPPY-TEST2-20261219"
  }
 ]
