@@ -4,5 +4,8 @@ already posted: AGS-20261219-023
 entry AGS-20261219-024 dry_run = False
 already posted: AGS-20261219-024
 entry PUPPY-TEST-20261219 dry_run = True
-account check: {"data": {"message": "Failed to get user info (status 400). Response: {\"error\":{\"message\":\"Unsupported get request. Object with ID '29633308836280702' does not exist, cannot be loaded due to miss
-ABORT: connected account is not puppy.firstweek
+account check: {"data": {"account_type": "MEDIA_CREATOR", "biography": "New puppy? Start here \ud83d\udc36\nCalm, sourced tips for the first weeks\nSleep \u00b7 toilet \u00b7 biting \u00b7 crying\nFree new-puppy che
+DRY RUN ok, would post PUPPY-TEST-20261219 REELS 1 media
+entry PUPPY-TEST2-20261219 dry_run = True
+account check: {"data": {"account_type": "MEDIA_CREATOR", "biography": "New puppy? Start here \ud83d\udc36\nCalm, sourced tips for the first weeks\nSleep \u00b7 toilet \u00b7 biting \u00b7 crying\nFree new-puppy che
+DRY RUN ok, would post PUPPY-TEST2-20261219 REELS 1 media
