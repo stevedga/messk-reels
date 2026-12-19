@@ -3,3 +3,6 @@ entry AGS-20261219-023 dry_run = False
 already posted: AGS-20261219-023
 entry AGS-20261219-024 dry_run = False
 already posted: AGS-20261219-024
+entry PUPPY-TEST-20261219 dry_run = True
+account check: {"data": {"message": "Failed to get user info (status 400). Response: {\"error\":{\"message\":\"Unsupported get request. Object with ID '29633308836280702' does not exist, cannot be loaded due to miss
+ABORT: connected account is not puppy.firstweek
