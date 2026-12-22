@@ -50,7 +50,22 @@ def find_id(o):
 today = datetime.now(ZoneInfo("Asia/Nicosia")).strftime("%Y-%m-%d")
 schedule = json.load(open("schedule.json")); posted = json.load(open("posted.json")); accounts = json.load(open("accounts.json"))
 print(f"today (Nicosia) {today}")
-todo = [e for e in schedule if e["date"] == today and e.get("approved")]
+ONLY = [a for a in os.environ.get("ONLY_ACCOUNTS", "").split(",") if a]
+SKIP = [a for a in os.environ.get("SKIP_ACCOUNTS", "").split(",") if a]
+def _key(e): return e.get("ags_id") or e["date"]
+if ONLY:
+    # catch-up mode: GitHub starts scheduled runs hours late and sometimes after Cyprus midnight.
+    # Post the OLDEST approved, live, unposted entry of each account (max one per account per run),
+    # not older than 3 days, so a late run can never skip a day's reel.
+    from datetime import date, timedelta
+    oldest_ok = (date.fromisoformat(today) - timedelta(days=3)).isoformat()
+    todo, seen = [], set()
+    for e in sorted(schedule, key=lambda x: x["date"]):
+        if e["account"] in ONLY and e.get("approved") and (e.get("live") is True) and oldest_ok <= e["date"] <= today \
+           and _key(e) not in posted and e["account"] not in seen:
+            todo.append(e); seen.add(e["account"])
+else:
+    todo = [e for e in schedule if e["date"] == today and e.get("approved") and e["account"] not in SKIP]
 if not todo: print("nothing approved for today"); sys.exit(0)
 fail = False
 for e in todo:

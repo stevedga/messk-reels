@@ -1,0 +1,45 @@
+name: post-puppy
+on:
+  push:
+    paths: ["schedule.json"]
+  schedule:
+    # GitHub starts scheduled runs hours late. Several off-peak times; the first one to run posts, the rest do nothing.
+    - cron: "23 15 * * *"
+    - cron: "47 16 * * *"
+    - cron: "13 18 * * *"
+    - cron: "41 20 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "true = check everything, post nothing"
+        default: "true"
+permissions:
+  contents: write
+concurrency:
+  group: post-reel
+  cancel-in-progress: false
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Post today's approved reel
+        env:
+          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+          COMPOSIO_ACCOUNT_ID: ${{ vars.COMPOSIO_ACCOUNT_ID }}
+          ACC_PUPPY: ${{ vars.ACC_PUPPY }}
+          ONLY_ACCOUNTS: puppy.firstweek
+          COMPOSIO_USER_ID: ${{ vars.COMPOSIO_USER_ID }}
+          LIVE: ${{ vars.LIVE }}
+          DRY_INPUT: ${{ github.event.inputs.dry_run }}
+          REPO: ${{ github.repository }}
+        shell: bash
+        run: python3 scripts/post.py 2>&1 | tee run.log; exit ${PIPESTATUS[0]}
+      - name: Save post log
+        if: always()
+        shell: bash
+        run: |
+          git config user.name "reels-bot"
+          git config user.email "reels-bot@users.noreply.github.com"
+          git add posted.json run.log
+          git diff --cached --quiet || (git commit -m "log post" && git push)
