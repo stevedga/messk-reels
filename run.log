@@ -1,11 +1,2 @@
 today (Nicosia) 2026-12-23
-entry PUPPY-20261223-n42 dry_run = False
-account check: {"data": {"account_type": "MEDIA_CREATOR", "biography": "New puppy? Start here \ud83d\udc36\nCalm, sourced tips for the first weeks\nSleep \u00b7 toilet \u00b7 biting \u00b7 crying\nFree new-puppy che
-instagram slugs: ['INSTAGRAM_CREATE_CAROUSEL_CONTAINER', 'INSTAGRAM_CREATE_MEDIA_CONTAINER', 'INSTAGRAM_CREATE_POST', 'INSTAGRAM_GET_CONVERSATION', 'INSTAGRAM_GET_POST_COMMENTS', 'INSTAGRAM_GET_POST_INSIGHTS', 'INSTAGRAM_GET_POST_STATUS', 'INSTAGRAM_GET_USER_INFO', 'INSTAGRAM_GET_USER_INSIGHTS', 'INSTAGRAM_GET_USER_MEDIA', 'INSTAGRAM_LIST_ALL_CONVERSATIONS', 'INSTAGRAM_LIST_ALL_MESSAGES', 'INSTAGRAM_MARK_SEEN', 'INSTAGRAM_REPLY_TO_COMMENT', 'INSTAGRAM_SEND_IMAGE', 'INSTAGRAM_SEND_TEXT_MESSAGE']
-slug not found: INSTAGRAM_POST_IG_USER_MEDIA
-container: {"data": {"id": "18142824757745710"}, "successful": true, "error": null, "log_id": "log_6sYFc-TuxDhm"}
-slug not found: INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH
-publish try 1 {"data": {"message": "Failed to create post (status 400). Response: {\"error\":{\"message\":\"Media ID is not available\",\"type\":\"OAuthException\",\"code\":9007,\"error_subcode\":2207027,\"is_transient\":false,\"error_user_title\":\"Cannot Publish\",\"error_user_msg\":\"The media is not ready for
-slug not found: INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH
-publish try 2 {"data": {"id": "18142727182657684"}, "successful": true, "error": null, "log_id": "log_EaTCfEmoUrEz"}
-POSTED PUPPY-20261223-n42
+nothing approved for today
