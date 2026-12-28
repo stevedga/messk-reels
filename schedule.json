@@ -226,10 +226,11 @@
    "media/AGS/AGS-20261225-020.mp4"
   ],
   "caption": "captions/AGS-20261225-020.txt",
-  "approved": true,
+  "approved": false,
   "ags_id": "AGS-20261225-020",
   "live": true,
-  "thumb_offset": 1500
+  "thumb_offset": 1500,
+  "note": "PAUSED 28 Dec 2026: niche changed to clinics (Steve)"
  },
  {
   "date": "2026-12-29",
@@ -239,10 +240,11 @@
    "media/AGS/AGS-20261226-021.mp4"
   ],
   "caption": "captions/AGS-20261226-021.txt",
-  "approved": true,
+  "approved": false,
   "ags_id": "AGS-20261226-021",
   "live": true,
-  "thumb_offset": 1500
+  "thumb_offset": 1500,
+  "note": "PAUSED 28 Dec 2026: niche changed to clinics (Steve)"
  },
  {
   "date": "2026-12-30",
@@ -252,10 +254,11 @@
    "media/AGS/AGS-20261227-022.mp4"
   ],
   "caption": "captions/AGS-20261227-022.txt",
-  "approved": true,
+  "approved": false,
   "ags_id": "AGS-20261227-022",
   "live": true,
-  "thumb_offset": 1500
+  "thumb_offset": 1500,
+  "note": "PAUSED 28 Dec 2026: niche changed to clinics (Steve)"
  },
  {
   "date": "2026-12-19",
@@ -304,10 +307,11 @@
    "media/AGS/AGS-20261221-026.mp4"
   ],
   "caption": "captions/AGS-20261221-026.txt",
-  "approved": true,
+  "approved": false,
   "ags_id": "AGS-20261221-026",
   "live": true,
-  "thumb_offset": 1500
+  "thumb_offset": 1500,
+  "note": "PAUSED 28 Dec 2026: niche changed to clinics (Steve)"
  },
  {
   "date": "2026-12-22",
