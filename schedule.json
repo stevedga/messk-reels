@@ -416,5 +416,18 @@
   "live": true,
   "thumb_offset": 300,
   "ags_id": "PUPPY-20261227-n46"
+ },
+ {
+  "date": "2026-12-28",
+  "account": "messk.ai.support",
+  "type": "REELS",
+  "media": [
+   "media/AGS/AGS-20261228-027.mp4"
+  ],
+  "caption": "captions/AGS-20261228-027.txt",
+  "approved": true,
+  "live": true,
+  "ags_id": "AGS-20261228-027",
+  "note": "clinic reel, approved by Steve"
  }
 ]
